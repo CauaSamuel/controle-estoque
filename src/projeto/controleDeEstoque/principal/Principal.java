@@ -1,0 +1,91 @@
+package projeto.controleDeEstoque.principal;
+import projeto.controleDeEstoque.models.Estoque;
+import java.util.Scanner;
+
+public class Principal {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Estoque estoqueProducao = new Estoque("Estoque Produção", 100);
+        Estoque estoqueCentral = new Estoque("Estoque Central", 100);
+        String resposta;
+
+        System.out.println("Olá, os saldos atuais em estoque são:");
+        estoqueProducao.informaSaldo();
+        estoqueCentral.informaSaldo();
+
+        // Roda pelo menos 5 vezes o programa
+        for (int i = 0; i < 5; i++) {
+            System.out.println("Deseja realizar alguma alteração? SIM / NAO");
+            resposta = scanner.nextLine();
+
+            if (resposta.equalsIgnoreCase("SIM")){
+                System.out.println("Digite a Alteração Desejada: 1-Crédito / 2-Débito / 3-Transferência");
+                int alteracaoDesejada = scanner.nextInt();
+                scanner.nextLine(); // consome o ENTER
+
+                // 1 - Crédito
+                if (alteracaoDesejada == 1){
+                    System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
+                    int estoqueSelecionado = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    System.out.println("Insira o valor a ser alterado:");
+                    int valorParaAlteracao = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    if (estoqueSelecionado == 1){
+                        // 1-Estoque Produção
+                        estoqueProducao.credito(valorParaAlteracao);
+                    } else if (estoqueSelecionado == 2) {
+                        // 2-Estoque Central
+                        estoqueCentral.credito(valorParaAlteracao);
+                    } else {
+                        System.out.println("Favor inserir uma opção válida.");
+                    }
+
+                } else if (alteracaoDesejada == 2) {
+                    // 2 - Débito
+                    System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
+                    int estoqueSelecionado = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    System.out.println("Insira o valor a ser alterado:");
+                    int valorParaAlteracao = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    // 1-Estoque Produção
+                    if (estoqueSelecionado == 1){
+                        estoqueProducao.debito(valorParaAlteracao);
+                    } else if (estoqueSelecionado == 2){
+                        // 2-Estoque Central
+                        estoqueCentral.debito(valorParaAlteracao);
+                    } else {
+                        System.out.println("Favor inserir uma opção válida.");
+                    }
+                } else if (alteracaoDesejada == 3) {
+                    // 3 - Trasnferência
+                    System.out.println("Trasnferência realizada com sucesso");
+                } else {
+                    System.out.println("Favor insira uma opção válida.");
+                }
+                System.out.println("\nOs saldos atuais em estoque são:");
+                estoqueProducao.informaSaldo();
+                estoqueCentral.informaSaldo();
+
+            } else if (resposta.equalsIgnoreCase("NAO")){
+                System.out.println("Nenhuma alteração realizada.");
+                System.out.println("\nOs saldos atuais em estoque são:");
+                estoqueProducao.informaSaldo();
+                estoqueCentral.informaSaldo();
+                break;
+            } else {
+                System.out.println("Opção Inválida.");
+                System.out.println("\nOs saldos atuais em estoque são:");
+                estoqueProducao.informaSaldo();
+                estoqueCentral.informaSaldo();
+                break;
+            }
+        }
+        scanner.close();
+    }
+}
