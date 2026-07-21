@@ -12,13 +12,19 @@ public class Estoque {
     public void debito(int valor) {
         if (valor > saldo){
             System.out.println("Saldo Insuficiente");
+        } else if (valor <= 0) {
+            System.out.println("Valor Inválido");
         } else {
             saldo = saldo - valor;
         }
     }
 
     public void credito(int valor){
-        saldo += valor;
+        if (valor <= 0){
+            System.out.println("Valor Inválido");
+        } else {
+            saldo += valor;
+        }
     }
 
     public void transferencia(Estoque destino, int valorTransferencia){
