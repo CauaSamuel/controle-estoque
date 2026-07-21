@@ -21,12 +21,12 @@ public class Estoque {
         saldo += valor;
     }
 
-    public void transferencia(Estoque estoqueDebito, Estoque estoqueCredito, int valorTransferencia){
-        if (valorTransferencia > estoqueDebito.getSaldo()){
+    public void transferencia(Estoque destino, int valorTransferencia){
+        if (valorTransferencia > this.getSaldo()){
             System.out.println("Saldo insuficiente para realizar a transferência");
         } else {
-            estoqueDebito.debito(valorTransferencia);
-            estoqueCredito.credito(valorTransferencia);
+            this.debito(valorTransferencia);
+            destino.credito(valorTransferencia);
         }
     }
 

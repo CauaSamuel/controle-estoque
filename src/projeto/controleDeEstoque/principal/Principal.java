@@ -78,10 +78,10 @@ public class Principal {
 
                     if (estoqueDebito == 1 && estoqueCredito == 2){
                         // Est Produção para o Est Central
-                        estoqueProducao.transferencia(estoqueProducao, estoqueCentral, valorTransferencia);
+                        estoqueProducao.transferencia(estoqueCentral, valorTransferencia);
                     } else if (estoqueDebito == 2 && estoqueCredito == 1) {
                         // Est Central para o Est Produção
-                        estoqueCentral.transferencia(estoqueCentral, estoqueProducao, valorTransferencia);
+                        estoqueCentral.transferencia(estoqueProducao, valorTransferencia);
                     } else {
                         System.out.println("Opção Inválida. Tente novamente!");
                     }
