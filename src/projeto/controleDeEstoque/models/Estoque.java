@@ -21,6 +21,15 @@ public class Estoque {
         saldo += valor;
     }
 
+    public void transferencia(Estoque estoqueDebito, Estoque estoqueCredito, int valorTransferencia){
+        if (valorTransferencia > estoqueDebito.getSaldo()){
+            System.out.println("Saldo insuficiente para realizar a transferência");
+        } else {
+            estoqueDebito.debito(valorTransferencia);
+            estoqueCredito.credito(valorTransferencia);
+        }
+    }
+
     public void informaSaldo(){
         System.out.println("Saldo Atual de " + this.nome + ": " + this.saldo);
     }

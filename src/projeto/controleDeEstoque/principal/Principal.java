@@ -63,8 +63,29 @@ public class Principal {
                         System.out.println("Favor inserir uma opção válida.");
                     }
                 } else if (alteracaoDesejada == 3) {
-                    // 3 - Trasnferência
-                    System.out.println("Trasnferência realizada com sucesso");
+                    // 3 - Transferência
+                    System.out.println("Digite o estoque para Débito: 1-Estoque Produção / 2-Estoque Central");
+                    int estoqueDebito = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    System.out.println("Digite o estoque para Crédito: 1-Estoque Produção / 2-Estoque Central");
+                    int estoqueCredito = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    System.out.println("Qual o valor para transferência?");
+                    int valorTransferencia = scanner.nextInt();
+                    scanner.nextLine(); // consome o ENTER
+
+                    if (estoqueDebito == 1 && estoqueCredito == 2){
+                        // Est Produção para o Est Central
+                        estoqueProducao.transferencia(estoqueProducao, estoqueCentral, valorTransferencia);
+                    } else if (estoqueDebito == 2 && estoqueCredito == 1) {
+                        // Est Central para o Est Produção
+                        estoqueCentral.transferencia(estoqueCentral, estoqueProducao, valorTransferencia);
+                    } else {
+                        System.out.println("Opção Inválida. Tente novamente!");
+                    }
+
                 } else {
                     System.out.println("Favor insira uma opção válida.");
                 }
