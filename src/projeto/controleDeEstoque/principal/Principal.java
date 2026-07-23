@@ -22,72 +22,79 @@ public class Principal {
                 System.out.println("Digite a Alteração Desejada: 1-Crédito / 2-Débito / 3-Transferência");
                 int alteracaoDesejada = scanner.nextInt();
                 scanner.nextLine(); // consome o ENTER
+                int estoqueSelecionado;
+                int valorParaAlteracao;
 
-                // 1 - Crédito
-                if (alteracaoDesejada == 1){
-                    System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
-                    int estoqueSelecionado = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                switch (alteracaoDesejada){
+                    // 1 - Crédito
+                    case 1:
+                        System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
+                        estoqueSelecionado = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    System.out.println("Insira o valor a ser alterado:");
-                    int valorParaAlteracao = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                        System.out.println("Insira o valor a ser alterado:");
+                        valorParaAlteracao = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    if (estoqueSelecionado == 1){
-                        // 1-Estoque Produção
-                        estoqueProducao.credito(valorParaAlteracao);
-                    } else if (estoqueSelecionado == 2) {
-                        // 2-Estoque Central
-                        estoqueCentral.credito(valorParaAlteracao);
-                    } else {
-                        System.out.println("Favor inserir uma opção válida.");
-                    }
+                        if (estoqueSelecionado == 1){
+                            // 1-Estoque Produção
+                            estoqueProducao.credito(valorParaAlteracao);
+                        } else if (estoqueSelecionado == 2) {
+                            // 2-Estoque Central
+                            estoqueCentral.credito(valorParaAlteracao);
+                        } else {
+                            System.out.println("Favor inserir uma opção válida.");
+                        }
+                        break;
 
-                } else if (alteracaoDesejada == 2) {
                     // 2 - Débito
-                    System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
-                    int estoqueSelecionado = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                    case 2:
+                        System.out.println("Escolha o Estoque para Alteração: 1-Estoque Produção / 2-Estoque Central");
+                        estoqueSelecionado = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    System.out.println("Insira o valor a ser alterado:");
-                    int valorParaAlteracao = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                        System.out.println("Insira o valor a ser alterado:");
+                        valorParaAlteracao = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    // 1-Estoque Produção
-                    if (estoqueSelecionado == 1){
-                        estoqueProducao.debito(valorParaAlteracao);
-                    } else if (estoqueSelecionado == 2){
-                        // 2-Estoque Central
-                        estoqueCentral.debito(valorParaAlteracao);
-                    } else {
-                        System.out.println("Favor inserir uma opção válida.");
-                    }
-                } else if (alteracaoDesejada == 3) {
+                        // 1-Estoque Produção
+                        if (estoqueSelecionado == 1){
+                            estoqueProducao.debito(valorParaAlteracao);
+                        } else if (estoqueSelecionado == 2){
+                            // 2-Estoque Central
+                            estoqueCentral.debito(valorParaAlteracao);
+                        } else {
+                            System.out.println("Favor inserir uma opção válida.");
+                        }
+                        break;
+
                     // 3 - Transferência
-                    System.out.println("Digite o estoque para Débito: 1-Estoque Produção / 2-Estoque Central");
-                    int estoqueDebito = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                    case 3:
+                        System.out.println("Digite o estoque para Débito: 1-Estoque Produção / 2-Estoque Central");
+                        int estoqueDebito = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    System.out.println("Digite o estoque para Crédito: 1-Estoque Produção / 2-Estoque Central");
-                    int estoqueCredito = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                        System.out.println("Digite o estoque para Crédito: 1-Estoque Produção / 2-Estoque Central");
+                        int estoqueCredito = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    System.out.println("Qual o valor para transferência?");
-                    int valorTransferencia = scanner.nextInt();
-                    scanner.nextLine(); // consome o ENTER
+                        System.out.println("Qual o valor para transferência?");
+                        int valorTransferencia = scanner.nextInt();
+                        scanner.nextLine(); // consome o ENTER
 
-                    if (estoqueDebito == 1 && estoqueCredito == 2){
-                        // Est Produção para o Est Central
-                        estoqueProducao.transferencia(estoqueCentral, valorTransferencia);
-                    } else if (estoqueDebito == 2 && estoqueCredito == 1) {
-                        // Est Central para o Est Produção
-                        estoqueCentral.transferencia(estoqueProducao, valorTransferencia);
-                    } else {
-                        System.out.println("Opção Inválida. Tente novamente!");
-                    }
+                        if (estoqueDebito == 1 && estoqueCredito == 2){
+                            // Est Produção para o Est Central
+                            estoqueProducao.transferencia(estoqueCentral, valorTransferencia);
+                        } else if (estoqueDebito == 2 && estoqueCredito == 1) {
+                            // Est Central para o Est Produção
+                            estoqueCentral.transferencia(estoqueProducao, valorTransferencia);
+                        } else {
+                            System.out.println("Opção Inválida. Tente novamente!");
+                        }
+                        break;
 
-                } else {
-                    System.out.println("Favor insira uma opção válida.");
+                    default:
+                        System.out.println("Favor insira uma opção válida.");
                 }
                 System.out.println("\nOs saldos atuais em estoque são:");
                 estoqueProducao.informaSaldo();
